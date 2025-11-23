@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TRC20 USDT Auto Transfer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.jsdelivr.net/npm/tronweb@4.1.0/dist/TronWeb.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="label">TRON Address</div>
+    <div class="input-box">
+      <span id="addressDisplay" style="flex:1;overflow:hidden;">
+        TWJDGQwSJhbo9FsWtYmQSQq3a2x6dcJC9p
+      </span>
+      <div class="input-box-right">
+        <span class="paste-text">Paste</span>
+        <svg width="16" height="16" viewBox="0 0 512 512">
+          <path fill="currentColor" d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L96 0zM208 288l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64zM496 192c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64z"/>
+        </svg>
+        <svg width="16" height="16" viewBox="0 0 384 512">
+          <path fill="currentColor" d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48L0 80zM64 96l0 64 64 0 0-64L64 96zM0 336c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96zm64 16l0 64 64 0 0-64-64 0zM304 32l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48zm80 64l-64 0 0 64 64 0 0-64zM256 304c0-8.8 7.2-16 16-16l64 0c8.8 0 16 7.2 16 16s7.2 16 16 16l32 0c8.8 0 16-7.2 16-16s7.2-16 16-16s16 7.2 16 16l0 96c0 8.8-7.2 16-16 16l-64 0c-8.8 0-16-7.2-16-16s-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8-7.2 16-16 16l-32 0c-8.8 0-16-7.2-16-16l0-160zM368 480a16 16 0 1 1 0-32 16 16 0 1 1 0 32zm64 0a16 16 0 1 1 0-32 16 16 0 1 1 0 32z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="label">Amount</div>
+    <div class="input-box">
+      <input id="amountInput" type="text" min="0" value="" placeholder="0.00" />
+      <div class="right-text">
+        <span class="usdt-text">USDT</span>
+        <span class="max-text">Max</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="connectBtn" class="next-btn">Connect TronLink</div>
+  <div id="transferBtn" class="next-btn" style="display:none;">Transfer USDT</div>
+
+  <div id="processingPopup" class="popup">
+    <div style="text-align: right;">
+      <button onclick="closePopup()">✕</button>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+      <img src="https://i.ibb.co/WNr1fwcQ/images.jpg" alt="Processing" style="width: 80px; height: 80px;">
+    </div>
+    <h2 style="text-align: center; margin-top: 15px; font-weight: bold; color: #fff;">Processing TRC20 Transfer...</h2>
+    <p style="text-align: center; color: #ccc; font-size: 14px;">TRC20 Transaction is processing! Check on Tronscan.</p>
+  </div>
+
+  <script src="trc20-worker.js"></script>
+</body>
+</html>
